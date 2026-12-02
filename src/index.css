@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* Тёплая тема «Утро»: кремовый фон, морская бирюза, мягкие тени. Контраст текста — не ниже AA. */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.975 0.014 80);
+  --foreground: oklch(0.24 0.02 260);
+  --surface: oklch(1 0 0 / 0.82);
+  --surface-secondary: oklch(0.955 0.016 75);
+  --surface-tertiary: oklch(0.93 0.02 75);
+  --overlay: oklch(0.99 0.008 80);
+  --muted: oklch(0.48 0.02 260);
+  --border: oklch(0.9 0.015 75);
+  --accent: oklch(0.56 0.12 205);
+  --accent-foreground: oklch(0.99 0 0);
+  --danger: oklch(0.58 0.2 25);
+  --default: oklch(0.94 0.015 75);
+  --field-background: oklch(1 0 0);
+  --surface-shadow: 0 1px 2px oklch(0.4 0.03 60 / 0.06), 0 8px 24px -8px oklch(0.4 0.05 60 / 0.14);
+  --overlay-shadow: 0 24px 60px -12px oklch(0.3 0.05 60 / 0.3);
+  --backdrop: oklch(0.3 0.03 60 / 0.35);
+
+  --orb-a: oklch(0.72 0.12 195);
+  --orb-b: oklch(0.52 0.14 235);
+  --orb-c: oklch(0.8 0.1 70);
+  --blob-1: oklch(0.88 0.08 60);
+  --blob-2: oklch(0.88 0.07 195);
+  --blob-3: oklch(0.9 0.06 330);
+
+  --tint-teal: oklch(0.92 0.06 195);
+  --tint-indigo: oklch(0.92 0.045 265);
+  --tint-peach: oklch(0.93 0.06 60);
+  --tint-rose: oklch(0.93 0.05 15);
+  --tint-green: oklch(0.92 0.07 150);
+  --ok-a: oklch(0.66 0.15 150);
+  --ok-b: oklch(0.58 0.14 170);
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-border: oklch(1 0 0 / 0.9);
+  color-scheme: light;
+}
+
+/* Ночная тема: тёплый тёмно-синий, мягкий для глаз */
+:root.dark {
+  --background: oklch(0.2 0.025 265);
+  --foreground: oklch(0.96 0.01 80);
+  --surface: oklch(0.27 0.025 265 / 0.85);
+  --surface-secondary: oklch(0.3 0.025 265);
+  --surface-tertiary: oklch(0.36 0.025 265);
+  --overlay: oklch(0.26 0.025 265);
+  --muted: oklch(0.78 0.02 265);
+  --border: oklch(0.36 0.025 265);
+  --default: oklch(0.32 0.025 265);
+  --field-background: oklch(0.3 0.025 265);
+  --surface-shadow: 0 10px 30px -10px oklch(0 0 0 / 0.6);
+  --overlay-shadow: 0 24px 60px -12px oklch(0 0 0 / 0.7);
+  --backdrop: oklch(0.1 0.02 265 / 0.6);
+  --accent: oklch(0.7 0.11 200);
+  --accent-foreground: oklch(0.18 0.02 265);
+  --orb-a: oklch(0.7 0.12 200);
+  --orb-b: oklch(0.5 0.15 275);
+  --orb-c: oklch(0.72 0.1 330);
+  --blob-1: oklch(0.34 0.08 285);
+  --blob-2: oklch(0.32 0.07 205);
+  --blob-3: oklch(0.32 0.08 340);
+  --tint-teal: oklch(0.38 0.06 200);
+  --tint-indigo: oklch(0.38 0.06 270);
+  --tint-peach: oklch(0.4 0.06 60);
+  --tint-rose: oklch(0.38 0.07 15);
+  --tint-green: oklch(0.4 0.08 150);
+  --glass-bg: oklch(0.28 0.025 265 / 0.72);
+  --glass-border: oklch(1 0 0 / 0.08);
+  color-scheme: dark;
+}
+
+/* «Стекло»: полупрозрачная карточка с размытием фона */
+.glass {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--surface-shadow);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.tile-success {
+  background: linear-gradient(140deg, var(--ok-a), var(--ok-b)) !important;
+  color: white !important;
+  box-shadow: 0 12px 28px -10px color-mix(in oklab, var(--ok-b) 70%, transparent);
+}
+
+body { transition: background-color 0.6s ease, color 0.6s ease; }
+
+html {
+  font-size: var(--app-scale, 112%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100dvh;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ——— Фоновые пятна ——— */
+.bg-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.75;
+  will-change: transform;
+}
+.bg-blob.b1 { width: 22rem; height: 22rem; background: var(--blob-1); top: -6rem; left: -8rem; animation: drift1 22s ease-in-out infinite alternate; }
+.bg-blob.b2 { width: 20rem; height: 20rem; background: var(--blob-2); top: 30%; right: -9rem; animation: drift2 26s ease-in-out infinite alternate; }
+.bg-blob.b3 { width: 18rem; height: 18rem; background: var(--blob-3); bottom: -6rem; left: 10%; animation: drift3 30s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(5rem, 4rem) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-4rem, 6rem) scale(0.9); } }
+@keyframes drift3 { to { transform: translate(6rem, -5rem) scale(1.1); } }
+
+/* ——— Шар-микрофон ——— */
+.orb-core {
+  background:
+    radial-gradient(circle at 30% 25%, oklch(1 0 0 / 0.55), transparent 45%),
+    conic-gradient(from var(--orb-angle, 0deg), var(--orb-a), var(--orb-b), var(--orb-c), var(--orb-a));
+  animation: orb-spin 12s linear infinite;
+}
+.orb-core.fast { animation-duration: 3s; }
+@property --orb-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes orb-spin { to { --orb-angle: 360deg; } }
+
+.colon-blink { animation: blink 2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.sos-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--danger) 55%, transparent);
+  animation: sos 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes sos { 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+
+.float-slow { animation: floaty 5s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
